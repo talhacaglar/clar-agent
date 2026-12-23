@@ -328,9 +328,13 @@ def test_agent_access_gate_and_tool_loop(monkeypatch, client):
     assert "proposal" not in r.json()
 
     # Personal query with share=False triggers access prompt without leaking local state.
-    r = client.post("/api/chat", json={"message": "Açık görevlerimden hangisini yapayım?"})
+    r = client.post(
+        "/api/chat", json={"message": "50dkm var açık görevlerimden hangisini yapayım?"}
+    )
     assert r.is_success and r.json()["needs_access"] is True
     assert "projects" not in seen_inputs[-1]
+    assert "share" not in seen_inputs[-1]
+    assert seen_inputs[-1]["minutes"] == 50
 
     # Same query with share=True reads tasks and reports the tool badge.
     r = client.post(

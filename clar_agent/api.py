@@ -179,7 +179,7 @@ def chat(req: agent.Chat):
     if actions:
         with lock:
             try:
-                result["proposal"] = proposals.propose(actions, req.minutes)
+                result["proposal"] = proposals.propose(actions, agent.effective_minutes(req))
             except ValueError as exc:
                 result["proposal_error"] = str(exc)
     return result
