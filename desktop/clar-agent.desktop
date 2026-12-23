@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Clar Agent
+Comment=Yerel çalışma asistanı ve odak yöneticisi
+Exec=clar-agent
+Icon=clar-agent
+Categories=Office;Development;
+Keywords=Clar;Agent;Odak;Focus;Görev;
+Terminal=false

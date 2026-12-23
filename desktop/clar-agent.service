@@ -1,0 +1,13 @@
+[Unit]
+Description=Clar Agent local workspace
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/Clar-Agent
+Environment=CLAR_GEMINI_FILE=%h/.config/clar-agent/gemini.env
+Environment=CLAR_PROJECTS_FILE=%h/.config/clar-agent/projects.json
+Environment=CLAR_MODEL=gemini-helium
+Environment=CLAR_PORT=8765
+UMask=0077
+ExecStart=%h/Projects/Clar-Agent/.venv/bin/python -m uvicorn clar_agent.api:app --host 127.0.0.1 --port 8765 --no-access-log --no-proxy-headers

@@ -1,0 +1,23 @@
+{
+  "agent": {
+    "name": "Clar Agent",
+    "folder": "Projects/Clar-Agent",
+    "note": "Projects/Clar-Agent/Notes.md",
+    "tags": "agent mcp focus",
+    "hint": "Run one end-to-end daily workflow and note the first rough edge."
+  },
+  "mcp": {
+    "name": "MCP Server Lab",
+    "folder": "Projects/mcp-server-lab",
+    "note": "Projects/mcp-server-lab/README.md",
+    "tags": "mcp tools python",
+    "hint": "Verify one tool schema and run its offline test."
+  },
+  "study": {
+    "name": "AI Engineering Notes",
+    "folder": null,
+    "note": "Documents/Notes/ai-engineering.md",
+    "tags": "ai llm evals rag",
+    "hint": "Pick one concept, write a minimal runnable check, and record the result."
+  }
+}

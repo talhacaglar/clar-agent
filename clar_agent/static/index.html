@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clar Agent</title><link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>
+<header><div class="wrap top"><img src="/static/icon.svg" width="35" height="35" alt=""><strong>Clar Agent</strong><div class="local" id="connection">Bağlanıyor</div><span id="date"></span><button id="refresh" title="Yenile" aria-label="Yenile">↻</button></div></header>
+<main class="wrap">
+<div class="intro"><h1>Bugün ne yapalım?</h1><span id="stats"></span></div>
+<section id="chat" aria-label="Clar ile sohbet">
+<div id="thread" role="log" aria-live="polite"></div>
+<form id="ask"><span class="star">✦</span><textarea rows="1" id="query" required maxlength="4000" aria-label="Clar’a yaz" placeholder="Bir şey sor veya bir iş iste…" autocomplete="off"></textarea><button id="submit" class="primary">Gönder <span>↑</span></button></form>
+<div id="privacy"><span>Mesajın ve son 8 ileti Gemini API’ye gider.</span><button class="text" id="clear" hidden>Yeni sohbet</button></div>
+<label id="access"><input type="checkbox" id="share"> Bu sekmede gerektiğinde görevleri, sayacı, proje notlarını ve Git özetini paylaş</label>
+</section>
+<div id="error" role="alert" hidden></div>
+<section class="hero compact">
+<div class="info"><div class="eyebrow" id="label">ÖNERİ</div><h2 id="title">Odak süresi</h2><p id="why"></p><p id="first"></p><div class="actions"><select id="duration" aria-label="Süre"><option value="15">15 dk</option><option value="25">25 dk</option><option selected value="45">45 dk</option><option value="60">1 saat</option><option value="90">90 dk</option></select><div id="controls"></div></div></div>
+<div class="dial"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="99" stroke-width="6" stroke-dasharray="1.6 8.77" stroke="#a89ae5" fill="none"/><circle cx="110" cy="110" r="86" stroke-width="2" stroke="#6756a6" fill="none"/><circle id="progress" cx="110" cy="110" r="86" pathLength="100" stroke-dasharray="100 100" stroke-linecap="round" stroke-width="3" stroke="#d1ff99" fill="none" transform="rotate(-90 110 110)"/></svg><div><b id="clock">45:00</b><span id="clockLabel">ODAK SÜRESİ</span></div></div>
+</section>
+<div class="columns">
+<section><div class="bar"><h3>Görevler <small id="count"></small></h3><button id="new" class="text">＋ Görev ekle</button></div>
+<div id="tasks"></div></section>
+<section><div class="bar"><h3>Proje hafızası</h3><button class="text" id="write">＋ Not bırak</button></div>
+<select id="project" aria-label="Proje seç"></select>
+<div id="resources" class="actions"></div><div id="memory"></div></section>
+</div>
+</main>
+<dialog id="add"><form id="addition">
+<h3>Görev ekle</h3>
+<label>Görev adı<input required name="title" maxlength="180" placeholder="Ne yapmak istiyorsun?"></label>
+<label>Proje<select name="project" id="newproject"></select></label>
+<div class="pair"><label>Öncelik<select name="priority"><option value="medium">Normal</option><option value="high">Yüksek</option><option value="low">Düşük</option></select></label>
+<label>Tahmin (dk)<input name="estimate" type="number" min="1" max="240" placeholder="25"></label></div>
+<label>Son gün<input type="date" name="due"></label>
+<div class="actions"><button type="button" class="cancel">Vazgeç</button><button class="primary">Focus’a ekle</button></div>
+</form></dialog>
+<dialog id="note"><form id="save"><h3>Kaldığın yeri kaydet</h3><p id="noteFor"></p><textarea required maxlength="1200" rows="5" id="memo" aria-label="Not" placeholder="Ne yaptın, sırada ne var?"></textarea><div class="actions"><button type="button" class="cancel">Vazgeç</button><button class="primary">Kaydet</button></div></form></dialog>
+<dialog id="confirm"><h3 id="question"></h3><p id="detail"></p><div class="actions"><button class="cancel">Vazgeç</button><button id="ok" class="primary">Onayla</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

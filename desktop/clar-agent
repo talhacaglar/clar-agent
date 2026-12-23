@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -eu
+case "${1:-}" in
+  mcp) cd "$HOME/Projects/Clar-Agent"; exec .venv/bin/python -m clar_agent.mcp_server ;;
+  stop) exec systemctl --user stop clar-agent.service ;;
+esac
+systemctl --user start clar-agent.service
+for attempt in {1..60}; do
+  if curl -sf --max-time 1 http://127.0.0.1:8765/ | grep -q '<title>Clar Agent</title>'; then
+    if [[ "${1:-}" == serve ]]; then exit 0; fi
+    exec google-chrome-stable --app=http://127.0.0.1:8765/
+  fi
+  sleep .1
+done
+notify-send 'Clar Agent' 'Yerel servis başlatılamadı.'
+exit 1

@@ -1,0 +1,12 @@
+[project]
+name = "clar-agent"
+version = "0.1.0"
+description = "Local task planning, project memory and opt-in desktop actions for Omarchy"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.32,<1", "httpx>=0.27,<1", "mcp>=1.12,<2", "python-dotenv>=1,<2"]
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.10"]
+[tool.ruff]
+line-length = 100
+[tool.pytest.ini_options]
+pythonpath = ["."]
